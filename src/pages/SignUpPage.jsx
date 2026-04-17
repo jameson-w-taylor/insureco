@@ -672,7 +672,7 @@ export default function SignUpPage() {
   return (
     <div className="signup-page">
       <Grid fullWidth>
-        <Column lg={10} lgOffset={3} md={8} sm={4}>
+        <Column lg={{ span: 10, offset: 3 }} md={8} sm={4}>
           {/* Page Header */}
           <div className="signup-header">
             <h1 className="signup-header__title">Get a Quote</h1>
