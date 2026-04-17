@@ -8,34 +8,47 @@
 // Hero Section
 .hero-section {
   padding: var(--spacing-13) var(--spacing-05);
-  background-image: url('https://images.pexels.com/photos/4145355/pexels-photo-4145355.jpeg?auto=compress&cs=tinysrgb&w=1920');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  background: #000;
   color: var(--text-on-color);
   text-align: center;
   min-height: 600px;
   display: flex;
   align-items: center;
   position: relative;
+  overflow: hidden;
 
-  // Add subtle dark overlay for text readability
-  &::before {
+  // Warp drive canvas sits full-bleed behind everything
+  .hero-warpdrive {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  // Thin dark gradient at bottom so content transitions smoothly to page
+  &::after {
     content: '';
     position: absolute;
-    top: 0;
+    bottom: 0;
     left: 0;
     right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.4);
-    z-index: 0;
+    height: 120px;
+    background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.6));
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  // Carbon Grid sits above canvas
+  .cds--grid {
+    position: relative;
+    z-index: 2;
+    width: 100%;
   }
 
   .hero-content {
     max-width: 800px;
     margin: 0 auto;
     position: relative;
-    z-index: 1;
+    z-index: 2;
   }
 
   .hero-heading {

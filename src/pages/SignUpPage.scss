@@ -1,0 +1,456 @@
+@use '../styles/tokens' as *;
+
+// ============================================================
+// Page Layout
+// ============================================================
+
+.signup-page {
+  min-height: calc(100vh - 3rem);
+  background: var(--background-primary);
+  padding: var(--spacing-06) 0 var(--spacing-10);
+
+  @media (min-width: 672px) {
+    padding: var(--spacing-08) 0 var(--spacing-11);
+  }
+}
+
+// ============================================================
+// Page Header
+// ============================================================
+
+.signup-header {
+  text-align: center;
+  margin-bottom: var(--spacing-07);
+
+  &__title {
+    font-size: var(--heading-h2-size);
+    font-weight: var(--font-weight-bold);
+    color: var(--text-primary);
+    margin: 0 0 var(--spacing-03);
+
+    @media (min-width: 672px) {
+      font-size: var(--heading-h1-size);
+    }
+  }
+
+  &__subtitle {
+    font-size: var(--body-md-size);
+    color: var(--text-secondary);
+    margin: 0;
+
+    @media (min-width: 672px) {
+      font-size: var(--body-lg-size);
+    }
+  }
+}
+
+// ============================================================
+// Progress Tracker
+// ============================================================
+
+.signup-progress {
+  margin-bottom: var(--spacing-07);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: var(--spacing-02);
+}
+
+// ============================================================
+// Step Card
+// ============================================================
+
+.signup-card {
+  background: var(--background-secondary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--card-shadow);
+  padding: var(--spacing-06);
+  margin-bottom: var(--spacing-04);
+
+  @media (min-width: 672px) {
+    padding: var(--spacing-08);
+  }
+}
+
+// ============================================================
+// Step Content
+// ============================================================
+
+.signup-step {
+  &__header {
+    margin-bottom: var(--spacing-07);
+  }
+
+  &__title {
+    font-size: var(--heading-h3-size) !important;
+    font-weight: var(--font-weight-semibold) !important;
+    color: var(--text-primary) !important;
+    margin: 0 0 var(--spacing-03) !important;
+
+    @media (min-width: 672px) {
+      font-size: var(--heading-h2-size) !important;
+    }
+  }
+
+  &__description {
+    font-size: var(--body-md-size);
+    color: var(--text-secondary);
+    margin: 0;
+  }
+}
+
+// Two-column field row (side-by-side inputs)
+.signup-field-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-05);
+
+  @media (min-width: 480px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+// ============================================================
+// Insurance Type Tiles
+// ============================================================
+
+.insurance-tile-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-04);
+
+  @media (min-width: 672px) {
+    flex-direction: row;
+  }
+
+  // Reset Carbon TileGroup flex defaults
+  .cds--tile-group {
+    display: contents;
+  }
+}
+
+.insurance-tile {
+  flex: 1;
+  min-height: 100px;
+  border: 2px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  background: var(--background-primary);
+
+  @media (min-width: 672px) {
+    min-height: 120px;
+  }
+
+  &:hover {
+    border-color: var(--interactive-primary);
+    box-shadow: 0 2px 8px rgba(218, 30, 40, 0.15);
+    transform: translateY(-1px);
+  }
+
+  // Carbon selected state
+  &.cds--tile--is-selected,
+  &[data-selected='true'] {
+    border-color: var(--interactive-primary);
+    border-width: 3px;
+    background: var(--background-selected);
+  }
+
+  // Carbon radio tile overrides for theme support
+  .cds--tile__checkmark {
+    color: var(--interactive-primary) !important;
+    fill: var(--interactive-primary) !important;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--spacing-05);
+
+    @media (min-width: 672px) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--spacing-04);
+    }
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-02);
+    transition: color 0.15s ease;
+
+    .cds--tile--is-selected & {
+      color: var(--interactive-primary);
+    }
+
+    &--both {
+      display: flex;
+      gap: var(--spacing-02);
+    }
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-02);
+  }
+
+  &__name {
+    font-size: var(--body-md-size);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+  }
+
+  &__desc {
+    font-size: var(--body-sm-size);
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+}
+
+// ============================================================
+// Coverage Level Tiles
+// ============================================================
+
+.coverage-level-group {
+  &__label {
+    font-size: var(--body-sm-size);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+    margin: 0 0 var(--spacing-04);
+  }
+}
+
+.coverage-tile-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-03);
+
+  @media (min-width: 672px) {
+    flex-direction: row;
+  }
+}
+
+.coverage-tile {
+  flex: 1;
+  padding: var(--spacing-05);
+  border: 2px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--background-primary);
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-02);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+
+  &:hover {
+    border-color: var(--interactive-primary);
+  }
+
+  &--selected {
+    border-color: var(--interactive-primary);
+    border-width: 3px;
+    background: var(--background-selected);
+  }
+
+  &__name {
+    font-size: var(--body-md-size);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+    display: block;
+  }
+
+  &__desc {
+    font-size: var(--body-sm-size);
+    color: var(--text-secondary);
+    display: block;
+    line-height: 1.4;
+  }
+}
+
+// ============================================================
+// Deductible Radio Group
+// ============================================================
+
+.deductible-group {
+  // On mobile, wrap radio buttons
+  .cds--radio-button-wrapper {
+    flex-wrap: wrap;
+  }
+}
+
+// ============================================================
+// Additional Coverage Checkboxes
+// ============================================================
+
+.additional-coverage-item {
+  margin-bottom: var(--spacing-02);
+
+  &__desc {
+    font-size: var(--body-sm-size);
+    color: var(--text-secondary);
+    margin: var(--spacing-01) 0 0 var(--spacing-07);
+    line-height: 1.4;
+  }
+}
+
+// ============================================================
+// Review Step
+// ============================================================
+
+.review-section {
+  background: var(--background-primary) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-md) !important;
+  padding: var(--spacing-05) !important;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-04);
+  }
+
+  &__title {
+    font-size: var(--body-md-size);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+    margin: 0;
+  }
+
+  &__edit {
+    font-size: var(--body-sm-size);
+    color: var(--interactive-primary);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: var(--spacing-01) var(--spacing-03);
+    border-radius: var(--radius-sm);
+    font-weight: var(--font-weight-semibold);
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background: var(--background-hover);
+    }
+  }
+
+  &__body {
+    border-top: 1px solid var(--border-subtle);
+    padding-top: var(--spacing-04);
+  }
+}
+
+.review-fields-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-03);
+
+  @media (min-width: 672px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.review-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-01);
+
+  &__label {
+    font-size: var(--body-xs-size);
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: var(--font-weight-semibold);
+  }
+
+  &__value {
+    font-size: var(--body-md-size);
+    color: var(--text-primary);
+  }
+}
+
+// ============================================================
+// Navigation Controls
+// ============================================================
+
+.signup-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-04);
+  margin-top: var(--spacing-08);
+  padding-top: var(--spacing-06);
+  border-top: 1px solid var(--border-subtle);
+
+  &__spacer {
+    flex: 1;
+  }
+
+  // Full width buttons on mobile
+  @media (max-width: 671px) {
+    flex-direction: column-reverse;
+    gap: var(--spacing-03);
+
+    .cds--btn {
+      width: 100%;
+      max-width: 100%;
+      justify-content: center;
+    }
+
+    .signup-nav__spacer {
+      display: none;
+    }
+  }
+}
+
+// ============================================================
+// Step Counter
+// ============================================================
+
+.signup-step-counter {
+  text-align: center;
+  font-size: var(--body-sm-size);
+  color: var(--text-tertiary);
+  margin: 0;
+}
+
+// ============================================================
+// Carbon Component Overrides (theme-aware)
+// ============================================================
+
+// TextInput, Select, NumberInput - ensure theme background
+.signup-page {
+  .cds--text-input,
+  .cds--select-input,
+  .cds--number input {
+    background-color: var(--field-background) !important;
+    color: var(--field-text) !important;
+    font-size: 1rem; // Prevent iOS zoom
+  }
+
+  .cds--text-input::placeholder,
+  .cds--select-input::placeholder {
+    color: var(--field-placeholder) !important;
+  }
+
+  .cds--label {
+    color: var(--text-primary) !important;
+  }
+
+  .cds--form__helper-text {
+    color: var(--text-secondary) !important;
+  }
+
+  // Radio tile base theming
+  .cds--radio-tile {
+    background-color: var(--background-primary) !important;
+    border-color: var(--border-subtle) !important;
+  }
+
+  .cds--radio-tile:hover {
+    border-color: var(--interactive-primary) !important;
+  }
+}

@@ -18,6 +18,7 @@ import {
   ArrowRight,
 } from '@carbon/icons-react';
 import { useNavigate } from 'react-router-dom';
+import WarpDrive from '../components/WarpDrive';
 import './LandingPage.scss';
 
 export default function LandingPage() {
@@ -69,6 +70,17 @@ export default function LandingPage() {
     <div className="landing-page">
       {/* Hero Section */}
       <section className="hero-section">
+        {/* Warp drive canvas background */}
+        <div className="hero-warpdrive" aria-hidden="true">
+          <WarpDrive
+            starCount={600}
+            starBgCount={150}
+            starSpeed={15}
+            starSpeedMax={100}
+            starFov={300}
+            starWarpLineLen={2.5}
+          />
+        </div>
         <Grid>
           <Column lg={16} md={8} sm={4}>
             <div className="hero-content">
