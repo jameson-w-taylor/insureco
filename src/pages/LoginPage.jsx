@@ -10,14 +10,16 @@ import {
   Heading,
   Stack,
   Link,
+  Modal,
 } from '@carbon/react';
-import { Login, ArrowRight } from '@carbon/icons-react';
+import { Login, ArrowRight, Email } from '@carbon/icons-react';
 import './LoginPage.scss';
 
 export default function LoginPage() {
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [forgotPasswordModalOpen, setForgotPasswordModalOpen] = useState(false);
 
   const handleLogin = (e) => {
     e.preventDefault();
@@ -69,7 +71,14 @@ export default function LoginPage() {
                   />
 
                   <div className="login-options">
-                    <Link href="#" className="forgot-password-link">
+                    <Link
+                      href="#"
+                      className="forgot-password-link"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setForgotPasswordModalOpen(true);
+                      }}
+                    >
                       Forgot password?
                     </Link>
                   </div>
@@ -107,6 +116,24 @@ export default function LoginPage() {
           </Tile>
         </div>
       </Column>
+
+      <Modal
+        open={forgotPasswordModalOpen}
+        onRequestClose={() => setForgotPasswordModalOpen(false)}
+        modalHeading="Check your email"
+        passiveModal
+        size="sm"
+      >
+        <div className="forgot-password-modal-content">
+          <div className="forgot-password-modal-icon">
+            <Email size={32} />
+          </div>
+          <p>
+            We've sent a magic link to your email address. Click the link in
+            the email to reset your password and sign in.
+          </p>
+        </div>
+      </Modal>
     </Grid>
   );
 }
