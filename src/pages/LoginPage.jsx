@@ -105,6 +105,7 @@ export default function LoginPage() {
                     size="lg"
                     renderIcon={ArrowRight}
                     className="login-button"
+                    disabled={!EMAIL_REGEX.test(email)}
                   >
                     Sign In
                   </Button>
