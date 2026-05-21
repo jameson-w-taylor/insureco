@@ -14,14 +14,36 @@ import {
 import { Login, ArrowRight } from '@carbon/icons-react';
 import './LoginPage.scss';
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export default function LoginPage() {
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [emailError, setEmailError] = useState('');
+
+  const validateEmail = (value) => {
+    if (!value.trim()) return 'Email address is required.';
+    if (!EMAIL_REGEX.test(value)) return 'Please enter a valid email address.';
+    return '';
+  };
+
+  const handleEmailBlur = () => {
+    setEmailError(validateEmail(email));
+  };
+
+  const handleEmailChange = (e) => {
+    setEmail(e.target.value);
+    if (emailError) setEmailError(validateEmail(e.target.value));
+  };
 
   const handleLogin = (e) => {
     e.preventDefault();
-    // Mock authentication - no validation, just navigate to dashboard
+    const error = validateEmail(email);
+    if (error) {
+      setEmailError(error);
+      return;
+    }
     navigate('/dashboard');
   };
 
@@ -53,9 +75,12 @@ export default function LoginPage() {
                     labelText="Email Address"
                     placeholder="you@example.com"
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    onChange={handleEmailChange}
+                    onBlur={handleEmailBlur}
                     type="email"
                     required
+                    invalid={!!emailError}
+                    invalidText={emailError}
                   />
                   
                   <TextInput
