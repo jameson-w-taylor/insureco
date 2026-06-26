@@ -1,0 +1,224 @@
+@use '../../styles/tokens' as *;
+
+// ============================================
+// Map Filters - Cascading Filter Panel
+// ============================================
+
+.map-filters {
+  display: flex;
+  border: 1px solid #939292;
+  border-radius: var(--radius-md);
+  background: var(--background-primary);
+  overflow: hidden;
+
+  // ── Left: Category Navigation ────────────────
+  .filter-categories {
+    width: 181px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 15px 0;
+    border-right: 1px solid rgba(141, 141, 141, 0.18);
+
+    .filter-header {
+      height: 40px;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+      font-family: 'IBM Plex Sans', sans-serif;
+      letter-spacing: 0.16px;
+      border-bottom: 1px solid rgba(141, 141, 141, 0.12);
+    }
+  }
+
+  .filter-category-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    height: 40px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text-primary);
+    font-family: 'IBM Plex Sans', sans-serif;
+    letter-spacing: 0.16px;
+    width: 100%;
+    text-align: left;
+    transition: background 0.1s ease;
+
+    .filter-category-label {
+      flex: 1;
+    }
+
+    svg {
+      flex-shrink: 0;
+      color: var(--text-primary);
+    }
+
+    &:hover {
+      background: var(--background-hover);
+    }
+
+    &--active {
+      background: rgba(141, 141, 141, 0.08);
+    }
+  }
+
+  // ── Right: Options Panel ─────────────────────
+  .filter-options {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    padding: 15px 5px;
+    background: var(--background-primary);
+
+    .filter-options-header {
+      height: 40px;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+      font-family: 'IBM Plex Sans', sans-serif;
+      letter-spacing: 0.16px;
+      border-bottom: 1px solid rgba(141, 141, 141, 0.12);
+      margin: -15px -5px 0;
+    }
+  }
+
+  .filter-option-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 8px;
+
+    .cds--checkbox-wrapper {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cds--checkbox-label {
+      font-size: 14px;
+      color: var(--text-primary);
+      font-family: 'IBM Plex Sans', sans-serif;
+    }
+
+    .filter-option-count {
+      font-size: 14px;
+      color: var(--text-primary);
+      font-family: 'IBM Plex Sans', sans-serif;
+      letter-spacing: 0.16px;
+      white-space: nowrap;
+      padding-right: 8px;
+    }
+  }
+
+  // ── Far Right: Clear All ─────────────────────
+  .filter-clear-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 14px;
+    background: var(--background-primary);
+    border-left: 1px solid rgba(141, 141, 141, 0.12);
+  }
+
+  .filter-clear-btn {
+    background: none;
+    border: none;
+    cursor: default;
+    font-size: 14px;
+    color: #939292;
+    font-family: 'IBM Plex Sans', sans-serif;
+    letter-spacing: 0.16px;
+    white-space: nowrap;
+    padding: 4px 0;
+
+    &--active {
+      color: var(--interactive-primary);
+      cursor: pointer;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+// Dark theme adjustments
+:root[data-carbon-theme='g90'],
+:root[data-carbon-theme='g100'] {
+  .map-filters {
+    border-color: rgba(141, 141, 141, 0.4);
+
+    .filter-category-btn--active {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .filter-option-count {
+      color: var(--text-secondary);
+    }
+  }
+}
+
+// Responsive: collapse to vertical stack on small screens
+@media (max-width: 672px) {
+  .map-filters {
+    flex-direction: column;
+
+    .filter-categories {
+      width: 100%;
+      padding: 8px 0;
+      border-right: none;
+      border-bottom: 1px solid rgba(141, 141, 141, 0.18);
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0;
+
+      .filter-header {
+        width: 100%;
+        height: 32px;
+        border-bottom: 1px solid rgba(141, 141, 141, 0.12);
+        margin-bottom: 4px;
+      }
+    }
+
+    .filter-category-btn {
+      width: auto;
+      flex: 1;
+      justify-content: center;
+      padding: 8px 12px;
+      height: 36px;
+      font-size: 13px;
+
+      svg {
+        display: none;
+      }
+    }
+
+    .filter-options {
+      padding: 12px 8px;
+      gap: 10px;
+
+      .filter-options-header {
+        margin: -12px -8px 0;
+        height: 36px;
+      }
+    }
+
+    .filter-clear-col {
+      border-left: none;
+      border-top: 1px solid rgba(141, 141, 141, 0.12);
+      padding: 8px 14px;
+    }
+  }
+}

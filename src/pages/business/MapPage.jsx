@@ -8,11 +8,18 @@ import {
   RadioButtonGroup,
   RadioButton,
 } from '@carbon/react';
-import { Building, CarFront } from '@carbon/icons-react';
 import MapView from '../../components/business/MapView';
+import MapFilters from '../../components/business/MapFilters';
 import { mockProperties, mockVehicles } from '../../data/businessMockData';
 import { formatCurrency } from '../../utils/businessHelpers';
 import './MapPage.scss';
+
+const EMPTY_FILTERS = {
+  status: new Set(),
+  vehicleType: new Set(),
+  propertyType: new Set(),
+  department: new Set(),
+};
 
 /**
  * MapPage - Interactive map showing properties and fleet vehicles
@@ -21,42 +28,54 @@ import './MapPage.scss';
 export default function MapPage() {
   const navigate = useNavigate();
 
-  // State
   const [selectedAssetType, setSelectedAssetType] = useState('all');
+  const [filters, setFilters] = useState(EMPTY_FILTERS);
 
-  // Show all properties and vehicles (no filtering)
-  const filteredProperties = mockProperties;
-  const filteredVehicles = mockVehicles;
+  // Apply filters to vehicles
+  const filteredVehicles = useMemo(() => {
+    if (selectedAssetType === 'properties') return [];
+    return mockVehicles.filter(v => {
+      if (filters.status.size > 0 && !filters.status.has(v.status)) return false;
+      if (filters.vehicleType.size > 0 && !filters.vehicleType.has(v.vehicleType)) return false;
+      if (filters.department.size > 0 && !filters.department.has(v.department)) return false;
+      return true;
+    });
+  }, [filters, selectedAssetType]);
 
-  // Calculate summary stats
-  const stats = useMemo(() => {
-    if (selectedAssetType === 'properties') {
-      return {
-        total: mockProperties.length,
-        active: mockProperties.filter(p => p.status === 'Active').length,
-        monthlyPremium: mockProperties.reduce((sum, p) => sum + p.monthlyPremium, 0),
-        openClaims: mockProperties.reduce((sum, p) => sum + p.openClaims, 0),
-      };
-    } else if (selectedAssetType === 'vehicles') {
-      return {
-        total: mockVehicles.length,
-        active: mockVehicles.filter(v => v.status === 'Active').length,
-        monthlyPremium: mockVehicles.reduce((sum, v) => sum + v.monthlyPremium, 0),
-        openClaims: mockVehicles.reduce((sum, v) => sum + v.openClaims, 0),
-      };
-    } else {
-      return {
-        total: mockProperties.length + mockVehicles.length,
-        active: mockProperties.filter(p => p.status === 'Active').length +
-                mockVehicles.filter(v => v.status === 'Active').length,
-        monthlyPremium: mockProperties.reduce((sum, p) => sum + p.monthlyPremium, 0) +
-                        mockVehicles.reduce((sum, v) => sum + v.monthlyPremium, 0),
-        openClaims: mockProperties.reduce((sum, p) => sum + p.openClaims, 0) +
-                    mockVehicles.reduce((sum, v) => sum + v.openClaims, 0),
-      };
-    }
-  }, [selectedAssetType]);
+  // Apply filters to properties
+  const filteredProperties = useMemo(() => {
+    if (selectedAssetType === 'vehicles') return [];
+    return mockProperties.filter(p => {
+      if (filters.status.size > 0 && !filters.status.has(p.status)) return false;
+      if (filters.propertyType.size > 0 && !filters.propertyType.has(p.propertyType)) return false;
+      return true;
+    });
+  }, [filters, selectedAssetType]);
 
+  // Calculate summary stats from filtered data
+  const stats = useMemo(() => ({
+    total: filteredProperties.length + filteredVehicles.length,
+    active:
+      filteredProperties.filter(p => p.status === 'Active').length +
+      filteredVehicles.filter(v => v.status === 'Active').length,
+    monthlyPremium:
+      filteredProperties.reduce((sum, p) => sum + p.monthlyPremium, 0) +
+      filteredVehicles.reduce((sum, v) => sum + v.monthlyPremium, 0),
+    openClaims:
+      filteredProperties.reduce((sum, p) => sum + p.openClaims, 0) +
+      filteredVehicles.reduce((sum, v) => sum + v.openClaims, 0),
+  }), [filteredProperties, filteredVehicles]);
+
+  const handleAssetTypeChange = (value) => {
+    setSelectedAssetType(value);
+    // Clear type-specific filters when switching asset type
+    setFilters(prev => ({
+      ...prev,
+      vehicleType: new Set(),
+      propertyType: new Set(),
+      department: new Set(),
+    }));
+  };
 
   return (
     <Grid fullWidth className="map-page">
@@ -76,8 +95,8 @@ export default function MapPage() {
       <Column lg={11} md={8} sm={4} className="map-column">
         <Tile className="map-tile">
           <MapView
-            properties={selectedAssetType === 'vehicles' ? [] : filteredProperties}
-            vehicles={selectedAssetType === 'properties' ? [] : filteredVehicles}
+            properties={filteredProperties}
+            vehicles={filteredVehicles}
             selectedAssetType={selectedAssetType}
           />
         </Tile>
@@ -89,7 +108,7 @@ export default function MapPage() {
           <RadioButtonGroup
             name="asset-type"
             valueSelected={selectedAssetType}
-            onChange={setSelectedAssetType}
+            onChange={handleAssetTypeChange}
             orientation="vertical"
             legendText="Asset Type"
           >
@@ -98,6 +117,13 @@ export default function MapPage() {
             <RadioButton id="asset-vehicles" labelText="Vehicles" value="vehicles" />
           </RadioButtonGroup>
         </div>
+
+        {/* Cascading Filters */}
+        <MapFilters
+          selectedAssetType={selectedAssetType}
+          filters={filters}
+          onFiltersChange={setFilters}
+        />
 
         {/* Summary Stats */}
         <Tile className="stats-tile">
@@ -121,7 +147,6 @@ export default function MapPage() {
             </div>
           </div>
         </Tile>
-
 
         {/* Legend */}
         <Tile className="legend-tile">
