@@ -18,7 +18,6 @@ const EMPTY_FILTERS = {
   status: new Set(),
   vehicleType: new Set(),
   propertyType: new Set(),
-  department: new Set(),
 };
 
 /**
@@ -37,7 +36,6 @@ export default function MapPage() {
     return mockVehicles.filter(v => {
       if (filters.status.size > 0 && !filters.status.has(v.status)) return false;
       if (filters.vehicleType.size > 0 && !filters.vehicleType.has(v.vehicleType)) return false;
-      if (filters.department.size > 0 && !filters.department.has(v.department)) return false;
       return true;
     });
   }, [filters, selectedAssetType]);
@@ -73,7 +71,6 @@ export default function MapPage() {
       ...prev,
       vehicleType: new Set(),
       propertyType: new Set(),
-      department: new Set(),
     }));
   };
 

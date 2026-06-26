@@ -8,14 +8,12 @@ const CATEGORY_DEFS = {
   status: { id: 'status', label: 'Status' },
   vehicleType: { id: 'vehicleType', label: 'Vehicle Type' },
   propertyType: { id: 'propertyType', label: 'Property Type' },
-  department: { id: 'department', label: 'Department' },
 };
 
 function getCategories(selectedAssetType) {
   const cats = [CATEGORY_DEFS.status];
   if (selectedAssetType !== 'vehicles') cats.push(CATEGORY_DEFS.propertyType);
   if (selectedAssetType !== 'properties') cats.push(CATEGORY_DEFS.vehicleType);
-  if (selectedAssetType !== 'properties') cats.push(CATEGORY_DEFS.department);
   return cats;
 }
 
@@ -51,7 +49,6 @@ export default function MapFilters({ selectedAssetType, filters, onFiltersChange
       status: toSortedOptions(countBy(all, 'status')),
       vehicleType: toSortedOptions(countBy(vehicles, 'vehicleType')),
       propertyType: toSortedOptions(countBy(properties, 'propertyType')),
-      department: toSortedOptions(countBy(vehicles, 'department')),
     };
   }, [selectedAssetType]);
 
@@ -66,15 +63,13 @@ export default function MapFilters({ selectedAssetType, filters, onFiltersChange
       status: new Set(),
       vehicleType: new Set(),
       propertyType: new Set(),
-      department: new Set(),
     });
   };
 
   const hasActiveFilters =
     filters.status.size > 0 ||
     filters.vehicleType.size > 0 ||
-    filters.propertyType.size > 0 ||
-    filters.department.size > 0;
+    filters.propertyType.size > 0;
 
   const currentOptions = options[validActiveCategory] || [];
   const currentSelected = filters[validActiveCategory] || new Set();
