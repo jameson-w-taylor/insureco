@@ -100,7 +100,14 @@ export default function MapFilters({ selectedAssetType, filters, onFiltersChange
 
       <div className="filter-options">
         <div className="filter-options-header">
-          {categories.find(c => c.id === validActiveCategory)?.label}
+          <span>{categories.find(c => c.id === validActiveCategory)?.label}</span>
+          <button
+            className={`filter-clear-btn${hasActiveFilters ? ' filter-clear-btn--active' : ''}`}
+            onClick={handleClearAll}
+            disabled={!hasActiveFilters}
+          >
+            Clear All
+          </button>
         </div>
         {currentOptions.map(({ label, count }) => (
           <div key={label} className="filter-option-row">
@@ -115,15 +122,6 @@ export default function MapFilters({ selectedAssetType, filters, onFiltersChange
         ))}
       </div>
 
-      <div className="filter-clear-col">
-        <button
-          className={`filter-clear-btn${hasActiveFilters ? ' filter-clear-btn--active' : ''}`}
-          onClick={handleClearAll}
-          disabled={!hasActiveFilters}
-        >
-          Clear All
-        </button>
-      </div>
     </div>
   );
 }
